@@ -101,6 +101,32 @@ const RESUME_CONFIG = {
             skillsFormat: "list",
             // Skill categories listed here render first, in this order; the rest follow in file order.
             skillOrder: ["Accessibility & Inclusion", "Testing", "Test Management"]
+        },
+        "uat-lead": {
+            // UAT lane (2026-11): the QA history read through a user-acceptance lens.
+            // Same jobs as qa-lead; Business Analysis leads the skills because UAT sits
+            // between the business owners and the release.
+            tags: ["qa-lead"],
+            summaryKey: "uat-lead",
+            labelKey: "uat-lead",
+            // 10 years full detail + 10 more years condensed = 20 total
+            workHistoryYears: 10,
+            additionalHistoryYears: 10,
+            skillsFormat: "list",
+            skillOrder: ["Business Analysis", "Testing", "Test Management"]
+        },
+        "product-owner": {
+            // Product owner lane (2026-11): the jobs where the work was deciding what done
+            // meant and whether to ship, plus the personal products owned end to end.
+            tags: ["product-owner"],
+            summaryKey: "product-owner",
+            labelKey: "product-owner",
+            // 14 years full detail keeps CSD (2013-2015) in Professional Experience
+            // + 6 more condensed = 20 total
+            workHistoryYears: 14,
+            additionalHistoryYears: 6,
+            skillsFormat: "list",
+            skillOrder: ["Product Ownership", "Business Analysis", "Leadership & Collaboration"]
         }
     }
 };

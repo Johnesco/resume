@@ -6,7 +6,9 @@ var resumeJSON = {
         "business-analyst": "Business Analyst with 18+ years ensuring what gets built matches what the business needs. I specialize in establishing quality foundations from zero, bringing release discipline and structured validation to teams shipping without process so defects get caught locally instead of chased in production. Career spans healthcare, government, and technology systems. Trilingual communicator (English, Spanish, ASL) skilled at bridging technical and non-technical stakeholders.",
         "instructor": "Training and enablement professional with 20+ years developing people and processes across technical environments, from teaching digital media in the classroom to embedding with QA and healthcare IT teams. Skilled at breaking down complex technical concepts for diverse audiences, from adult learners in workshop settings to cross-functional engineering teams. Trilingual communicator (English, Spanish, ASL) who builds programs and documentation that outlast any single team member.",
         "cs": "Customer service professional with 20+ years supporting people across gaming, healthcare, government, and live events. Frontline roles at Blizzard Entertainment and Linden Lab taught me to stay calm with upset users and resolve complex problems through patient listening and clear communication, a mindset I carried into UAT leadership and user research on VA healthcare and Deaf accessibility platforms. Trilingual communicator (English, Spanish, ASL) who builds rapport with diverse audiences in person, by phone, and online.",
-        "accessibility": "Quality assurance and accessibility analyst with 18+ years testing healthcare, government, and e-commerce systems, including six years on VA clinical applications where I led Section 508 compliance initiatives and performed hands-on JAWS and NVDA screen-reader validation. I built the QA function for a video interpreting platform serving Deaf and hard-of-hearing users, learning American Sign Language and Deaf cultural norms to shape testing around real user needs. Trilingual (English, Spanish, ASL) with an ASL certificate from Austin Community College. I test not only whether software functions, but whether it works for everyone who depends on it."
+        "accessibility": "Quality assurance and accessibility analyst with 18+ years testing healthcare, government, and e-commerce systems, including six years on VA clinical applications where I led Section 508 compliance initiatives and performed hands-on JAWS and NVDA screen-reader validation. I built the QA function for a video interpreting platform serving Deaf and hard-of-hearing users, learning American Sign Language and Deaf cultural norms to shape testing around real user needs. Trilingual (English, Spanish, ASL) with an ASL certificate from Austin Community College. I test not only whether software functions, but whether it works for everyone who depends on it.",
+        "uat-lead": "UAT lead with 18+ years making sure software does what the business and its users actually need before it ships. I organize acceptance testers, turn requirements into tests real users can run, gather and sort their results, and translate between end users, business owners, and engineering until everyone agrees a release is ready. I led user acceptance testing on VA clinical healthcare applications and built quality programs from zero for healthcare, government, and e-commerce teams. Trilingual (English, Spanish, ASL), with accessibility expertise shaped by years working alongside the Deaf community, so acceptance covers every user, not only the typical one.",
+        "product-owner": "Product-minded QA and UAT lead with 18+ years deciding whether software is ready for the people who will use it. At VA healthcare, health tech, and education companies I defined what done meant, organized user acceptance testing, and made release calls alongside product and engineering leadership. On my own live products I own the whole loop: I write the spec, set priorities, review what real users send in, and turn it into the next round of work. Trilingual (English, Spanish, ASL), with accessibility expertise shaped by years working alongside the Deaf community."
     },
     // Role-specific title/label variants for ATS optimization
     labelVariants: {
@@ -16,7 +18,9 @@ var resumeJSON = {
         "business-analyst": "Business Analyst | Requirements & Stakeholder Management | Healthcare & Government Systems",
         "instructor": "Training & Enablement Specialist | Knowledge Transfer | Technical Mentoring",
         "cs": "Customer Service Specialist | De-escalation & Account Recovery | Trilingual (English/Spanish/ASL)",
-        "accessibility": "QA & Accessibility Analyst | Section 508 & WCAG Testing (JAWS, NVDA) | Healthcare & Government Systems | Trilingual (English/Spanish/ASL)"
+        "accessibility": "QA & Accessibility Analyst | Section 508 & WCAG Testing (JAWS, NVDA) | Healthcare & Government Systems | Trilingual (English/Spanish/ASL)",
+        "uat-lead": "UAT Lead | User Acceptance Testing & Business Validation | Healthcare & Government Systems",
+        "product-owner": "Product Owner | UAT, Requirements & User Feedback | Healthcare & Government Systems"
     },
     basics: {
         name: "John Escobedo",
@@ -40,6 +44,21 @@ var resumeJSON = {
         ]
     },
     work: [
+        {
+            name: "Pavement Pursuit",
+            location: "Austin, TX (Remote)",
+            position: "Creator & Product Owner (Personal Project)",
+            website: "https://vibecodedgames.itch.io/pavement",
+            startDate: "2026-06-12",
+            summary:
+                "Design, ship, and maintain a browser racing game on itch.io, owning the backlog, release decisions, and player-facing communication.",
+            highlights: [
+                "Shipped 60+ numbered builds to itch.io, versioning each release by what players will notice and publishing a player-facing devlog with every update.",
+                "Keep a prioritized backlog where playtest feedback becomes work items, and hold changes to game feel for a human playtest when automated tests cannot judge them.",
+                "Ran a readability audit of every on-screen label across 4 phone and desktop screen sizes, setting a 13px minimum and closing 16 of 17 items, with the one deferral recorded and explained."
+            ],
+            tags: ["product-owner"]
+        },
         {
             name: "Sharpee.net",
             location: "Austin, TX (Remote)",
@@ -88,6 +107,39 @@ var resumeJSON = {
             tags: ["qa-ai", "customer-service"]
         },
         {
+            name: "Karaoke Directory",
+            location: "Austin, TX (Remote)",
+            position: "Creator, Product Owner & QA Lead (Personal Project)",
+            website: "https://www.karaokedirectory.com/",
+            startDate: "2024-11-01",
+            summary:
+                "Built and run a live karaoke event directory website with Claude Code, managed to professional standards with pull-request workflow, continuous integration, and an automated Playwright end-to-end test suite.",
+            highlights: [
+                "Own the product end to end through a 1,800-line functional specification with dated owner decisions, 20+ architecture decision records, and a labeled backlog of 240 issues.",
+                "Turned a messy community submission into form fixes, tracing each of 8 problems to a gap in the form and writing acceptance criteria for the fix.",
+                "Audited the live site for WCAG AA color contrast, finding 474 failures the automated check had passed and tracing them to a handful of shared color choices.",
+                " Wrote a Playwright end-to-end test suite with Claude Code (16 spec files, 100+ tests) covering search and filtering, navigation, map and weekly views, the submission form, and security checks.",
+                "Run the automated suite to catch regressions as the site changes.",
+                "Manage the project with a professional workflow: 140+ merged pull requests, continuous integration that runs the Playwright suite on every pull request, and Netlify deploy previews."
+            ],
+            tags: ["qa-lead", "qa-ai", "product-owner"]
+        },
+        {
+            name: "Austin ASL Meetup",
+            location: "Austin, TX",
+            position: "Organizer & Group Administrator (Volunteer)",
+            startDate: "2003",
+            summary:
+                "Have helped run Austin's ASL practice community since 2003, moving it from Meetup.com to Facebook, where I now administer the group behind a monthly coffee meeting for practicing ASL.",
+            highlights: [
+                "Work with Deaf hosts who coordinate and hold the monthly coffee meeting where students and Deaf members practice ASL together.",
+                "Wrote membership rules that keep the group focused on ASL students and Deaf members, protecting a fully silent conversation space from disruptive drop-in visitors.",
+                "Scouted and found good meeting locations for the group.",
+                "Keep members and fellow admins informed about meetings and changes."
+            ],
+            tags: ["accessibility", "instructor", "customer-service", "event-host"]
+        },
+        {
             name: "GeekSI",
             location: "Tallahassee, FL",
             position: "Senior QA Test Lead | Quality Assurance Tester | Scrum Master",
@@ -107,7 +159,7 @@ var resumeJSON = {
                 "Partnered with automation engineers to validate Cucumber and Selenium scripts, catching requirement-to-execution gaps before tests went into rotation.",
                 "Built requirements traceability documentation mapping every business need to test coverage across web, mainframe, and mobile."
             ],
-            tags: ["accessibility", "qa-lead", "qa-ai", "business-analyst", "instructor", "customer-service"]
+            tags: ["accessibility", "qa-lead", "qa-ai", "business-analyst", "instructor", "customer-service", "product-owner"]
         },
         {
             name: "Freelance",
@@ -140,7 +192,7 @@ var resumeJSON = {
                 "Assessed release risk and delivered go/no-go recommendations to product and engineering leadership, balancing speed to market with quality.",
                 "Validated releases across major browsers and mobile devices, catching requirement gaps before production."
             ],
-            tags: ["qa-lead", "qa-ai", "business-analyst", "customer-service"]
+            tags: ["qa-lead", "qa-ai", "business-analyst", "customer-service", "product-owner"]
         },
         {
             name: "YouScience",
@@ -157,7 +209,7 @@ var resumeJSON = {
                 "Standardized user story and acceptance criteria templates, reducing ambiguity between developers and QA and speeding up delivery.",
                 "Owned end-to-end validation for the flagship web application, gating every release across browsers and mobile platforms."
             ],
-            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor", "customer-service"]
+            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor", "customer-service", "product-owner"]
         },
         {
             name: "Luna Data Solutions",
@@ -174,7 +226,7 @@ var resumeJSON = {
                 "Triaged live production issues under pressure, communicating status updates to leadership during outages.",
                 "Partnered with developers to improve internal tooling and CI/CD workflow, contributing changes that increased team efficiency."
             ],
-            tags: ["qa-lead", "qa-ai", "customer-service"]
+            tags: ["qa-lead", "qa-ai", "customer-service", "product-owner"]
         },
         {
             name: "Communication Services for the Deaf",
@@ -191,7 +243,7 @@ var resumeJSON = {
                 "Owned validation across web and mobile, from test planning through stakeholder reporting.",
                 "Expanded test coverage to previously unreachable environments by implementing a VirtualBox-based cross-platform solution."
             ],
-            tags: ["accessibility", "qa-lead", "qa-ai", "business-analyst", "customer-service"]
+            tags: ["accessibility", "qa-lead", "qa-ai", "business-analyst", "customer-service", "product-owner"]
         },
         {
             name: "DocbookMD",
@@ -207,7 +259,7 @@ var resumeJSON = {
                 "Built the initial test strategy and QA documentation from scratch, gating releases against both business and HIPAA compliance requirements.",
                 "Ran functional, regression, and HIPAA compliance validation across all supported mobile devices, creatively simulating wifi outages to catch edge cases scripted testing misses."
             ],
-            tags: ["qa-lead", "qa-ai", "instructor", "customer-service"]
+            tags: ["qa-lead", "qa-ai", "instructor", "customer-service", "product-owner"]
         },
         {
             name: "Luna Data Solutions",
@@ -622,8 +674,21 @@ var resumeJSON = {
     //   qa-lead 8, qa-ai 8, business-analyst 6, instructor 6, cs 4, all 12
     skills: [
         {
+            name: "Product Ownership",
+            tags: ["product-owner"],
+            keywordLimit: 0,
+            keywords: [
+                "Backlog Management & Prioritization",
+                "Product Decision Records",
+                "User Feedback Synthesis",
+                "Playtesting",
+                "Release Planning & Versioning",
+                "Definition of Done"
+            ]
+        },
+        {
             name: "Testing",
-            tags: ["qa-lead", "qa-ai", "business-analyst"],
+            tags: ["qa-lead", "qa-ai", "business-analyst", "product-owner"],
             keywordLimit: 0,
             keywords: [
                 "Manual & Exploratory",
@@ -638,7 +703,7 @@ var resumeJSON = {
         },
         {
             name: "Test Management",
-            tags: ["qa-lead", "qa-ai", "business-analyst"],
+            tags: ["qa-lead", "qa-ai", "business-analyst", "product-owner"],
             keywordLimit: 0,
             keywords: [
                 "Test Strategy & Planning",
@@ -691,7 +756,7 @@ var resumeJSON = {
         },
         {
             name: "Business Analysis",
-            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor"],
+            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor", "product-owner"],
             keywordLimit: 0,
             keywords: [
                 "Requirements Elicitation",
@@ -719,7 +784,7 @@ var resumeJSON = {
         },
         {
             name: "Accessibility & Inclusion",
-            tags: ["accessibility", "qa-lead", "qa-ai", "business-analyst", "instructor", "customer-service"],
+            tags: ["accessibility", "qa-lead", "qa-ai", "business-analyst", "instructor", "customer-service", "product-owner"],
             keywordLimit: 0,
             keywords: [
                 "Section 508 & WCAG",
@@ -731,7 +796,7 @@ var resumeJSON = {
         },
         {
             name: "Leadership & Collaboration",
-            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor"],
+            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor", "product-owner"],
             keywordLimit: 0,
             keywords: [
                 "Team Leadership & Mentoring",
@@ -744,7 +809,7 @@ var resumeJSON = {
         },
         {
             name: "Tools & Technologies",
-            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor"],
+            tags: ["qa-lead", "qa-ai", "business-analyst", "instructor", "product-owner"],
             keywordLimit: 0,
             keywords: [
                 "JIRA (Admin) & Confluence",
@@ -758,7 +823,7 @@ var resumeJSON = {
         },
         {
             name: "Office & Creative Software",
-            tags: ["qa-lead", "instructor", "customer-service"],
+            tags: ["qa-lead", "instructor", "customer-service", "product-owner"],
             keywordLimit: 0,
             keywords: [
                 "Office 365 (Teams, Word, Excel, PowerPoint, Outlook)",

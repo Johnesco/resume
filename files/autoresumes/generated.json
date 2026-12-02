@@ -1,10 +1,10 @@
 {
-  "generated": "2026-09-28T16:45:47.473Z",
+  "generated": "2026-12-02T06:06:19.794Z",
   "inputs": {
     "index.html": "4ceca880f8fb3388141dae82ef7466639e41e1ad77879d54662569dced967a2a",
     "css/style.css": "8b6b72f44c293d90c1d22abee42eefeaa7907de080872ebf021a760f4d261892",
-    "js/resumeJSON.js": "206e5c410103942fc8527a1d6b2c5d3fe41b8b5f4b4b76736023ab231707b071",
-    "js/resume-config.js": "6f28d4680f5bb63b148f99680da8af3c5151ca6a141f25d1986a014d9c8cd921",
+    "js/resumeJSON.js": "7acc3182fdf04929d4a782c4439c7685e621f3a7372347d96b0e0e1acf9f0719",
+    "js/resume-config.js": "67c1a8a0e9341b6441f9207bf58d3a6364783241e13547774dc618da4f3dd9e2",
     "js/resume-utils.js": "83e08ce59a40ce1d3942aa020d09749fa22444c95f42db0b6176b70a28f690ba",
     "js/main.js": "10d0e41e3235751cfcb34fad13ec5bf2b522134cd35fd9cbd542239b7e61f087",
     "generate-resumes.js": "d7d996b950b4dfdf401e6ac0fb670ca1ece8833d0cc9726b9817866ad56bef25"
@@ -16,6 +16,8 @@
     "EscobedoJohn_business-analyst.pdf",
     "EscobedoJohn_instructor.pdf",
     "EscobedoJohn_cs.pdf",
-    "EscobedoJohn_accessibility.pdf"
+    "EscobedoJohn_accessibility.pdf",
+    "EscobedoJohn_uat-lead.pdf",
+    "EscobedoJohn_product-owner.pdf"
   ]
 }
