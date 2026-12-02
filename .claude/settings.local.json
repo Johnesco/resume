@@ -11,7 +11,18 @@
       "Bash(node -e \":*)",
       "Bash(node:*)",
       "mcp__claude_ai_Indeed__search_jobs",
-      "mcp__claude_ai_Indeed__get_job_details"
+      "mcp__claude_ai_Indeed__get_job_details",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(node \"C:/Users/letme/AppData/Local/Temp/claude/C--code-resume/cda753c8-455d-44ab-8814-fd3313531c13/scratchpad/scan.js\")",
+      "Bash(node \"C:/Users/letme/AppData/Local/Temp/claude/C--code-resume/cda753c8-455d-44ab-8814-fd3313531c13/scratchpad/pdfmeta.js\")",
+      "Bash(node \"C:/Users/letme/AppData/Local/Temp/claude/C--code-resume/47e277b0-eaac-44e7-9562-b40fa724d6fa/scratchpad/verify-skills.js\")",
+      "Bash(git update-index *)",
+      "Bash(git hook *)",
+      "Bash(echo \"exit=$? \\(silence = pass\\)\")",
+      "Bash(git commit *)",
+      "Bash(npm run *)"
     ]
   }
 }
