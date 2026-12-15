@@ -177,6 +177,13 @@ geeksiresume.html
 └── css/resumeboot4.css
 ```
 
+## Hosting
+
+GitHub Pages serves the root of `master` at https://www.johnescobedo.com. DNS is managed at IONOS.
+- `CNAME` sets the custom domain. Deleting or renaming it takes the site off that address
+- Pushing to `master` deploys
+- The address is also printed in every PDF footer, from the `@media print` block in `css/style.css`. Changing it means re-running `npm run resumes`
+
 ## Testing Changes
 
 1. Open `index.html` in browser

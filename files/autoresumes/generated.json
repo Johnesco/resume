@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-02T06:06:19.794Z",
+  "generated": "2026-12-15T07:43:56.748Z",
   "inputs": {
     "index.html": "4ceca880f8fb3388141dae82ef7466639e41e1ad77879d54662569dced967a2a",
-    "css/style.css": "8b6b72f44c293d90c1d22abee42eefeaa7907de080872ebf021a760f4d261892",
+    "css/style.css": "af48f8910b6b179227c4e06c5f447476771de743fd21bd6dc769e5c5377ad7b5",
     "js/resumeJSON.js": "7acc3182fdf04929d4a782c4439c7685e621f3a7372347d96b0e0e1acf9f0719",
     "js/resume-config.js": "67c1a8a0e9341b6441f9207bf58d3a6364783241e13547774dc618da4f3dd9e2",
     "js/resume-utils.js": "83e08ce59a40ce1d3942aa020d09749fa22444c95f42db0b6176b70a28f690ba",

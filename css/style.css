@@ -914,7 +914,7 @@ strong {
     /* Add URL at bottom of last page only. break-before keeps it glued to the Education
        block above instead of landing alone on a fresh page. */
     .resume-container::after {
-        content: "Online version: https://johnesco.github.io/resume";
+        content: "Online version: https://www.johnescobedo.com";
         display: block;
         break-before: avoid;
         text-align: center;
