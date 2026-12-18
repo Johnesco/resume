@@ -911,12 +911,13 @@ strong {
         display: none;
     }
 
-    /* Add URL at bottom of last page only. break-before keeps it glued to the Education
-       block above instead of landing alone on a fresh page. */
-    .resume-container::after {
+    /* Add URL at bottom of last page only. It hangs off the Education section, which is
+       always last and is break-inside: avoid, so the footer travels with that block.
+       (On .resume-container::after, Chrome ignored break-before: avoid and could leave
+       the footer alone on a page.) */
+    .education-section::after {
         content: "Online version: https://www.johnescobedo.com";
         display: block;
-        break-before: avoid;
         text-align: center;
         font-size: 9pt;
         border-top: 1px solid var(--print-border);

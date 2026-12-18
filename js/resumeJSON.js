@@ -91,9 +91,9 @@ var resumeJSON = {
             tags: ["event-host", "customer-service"]
         },
         {
-            name: "Apptronik (via Insight Global)",
+            name: "Apptronik",
             location: "Austin, TX",
-            position: "Robot Tele-Operator",
+            position: "Robot Tele-Operator (Contract via Insight Global)",
             website: "https://apptronik.com/",
             startDate: "2025-07-01",
             endDate: "2025-09-11",
@@ -104,7 +104,7 @@ var resumeJSON = {
                 "Turned observed robot behaviors into clear bug reports engineering could act on immediately.",
                 "Wrote startup, shutdown, and emergency shutdown procedures for 2 robot models where none existed, cutting new-tester ramp-up time by roughly 50% and becoming the team standard."
             ],
-            tags: ["qa-ai", "customer-service"]
+            tags: ["qa-lead", "qa-ai", "customer-service"]
         },
         {
             name: "Karaoke Directory",
