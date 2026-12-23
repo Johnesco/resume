@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-18T01:40:29.376Z",
+  "generated": "2026-12-23T13:38:42.978Z",
   "inputs": {
-    "index.html": "4ceca880f8fb3388141dae82ef7466639e41e1ad77879d54662569dced967a2a",
+    "index.html": "307890fee17ba1020648a187657a065f9a5b08f43cd27115379edace70d2a430",
     "css/style.css": "e9dab1571ac1af8f5ad196bdfa5fd82f67c30801334bc102161eb702be4c5584",
-    "js/resumeJSON.js": "c766085b0fd534b7fed082e1ed1ba21fd89096a50f15874641a6a915540b61ff",
-    "js/resume-config.js": "67c1a8a0e9341b6441f9207bf58d3a6364783241e13547774dc618da4f3dd9e2",
-    "js/resume-utils.js": "83e08ce59a40ce1d3942aa020d09749fa22444c95f42db0b6176b70a28f690ba",
-    "js/main.js": "10d0e41e3235751cfcb34fad13ec5bf2b522134cd35fd9cbd542239b7e61f087",
+    "js/resumeJSON.js": "76bbac73a3b9e59d5e9b74963311bc25ae9d0186797b8d07dd19d31ca9167f72",
+    "js/resume-config.js": "9a6a7bbe599658352838986fd2efeec64143fe7bd3537a595b993462670c63cd",
+    "js/resume-utils.js": "e6cf147d1cd66c70f62fa6eeb45587a77c7d9934de8839c0a5298e4e8d6b7119",
+    "js/main.js": "e7647c3e9eaed5c04aefd264235eced0009857c983b165ece1f20bb0230605f1",
     "generate-resumes.js": "d7d996b950b4dfdf401e6ac0fb670ca1ece8833d0cc9726b9817866ad56bef25"
   },
   "outputs": [

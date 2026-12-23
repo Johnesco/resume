@@ -94,7 +94,8 @@ function pageLines(exe, pdfPath) {
 
 // What the rendered lines look like, from js/main.js and the print CSS.
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
-const JOB_DATE = new RegExp('^(?:' + MONTHS + ') [0-9]{4} to (?:(?:' + MONTHS + ') [0-9]{4}|Present)$');
+// A job with hideStartDate prints "Present" alone.
+const JOB_DATE = new RegExp('^(?:(?:' + MONTHS + ') [0-9]{4} to (?:(?:' + MONTHS + ') [0-9]{4}|Present)|Present)$');
 const SCHOOL_DATE = /^\s*(?=.*[0-9])(?:[0-9]{4})?\s*[\u2013\u2014-]\s*(?:[0-9]{4})?$/; // "2015 – 2017"
 const HEADING = /^[A-Z][A-Z ]+$/; // h2 text; its letter-spacing makes pdftotext print "E D U C AT I O N"
 const HEADINGS = {

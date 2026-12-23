@@ -6,6 +6,7 @@
  *   workHistoryYears = X years of full-detail Professional Experience
  *   additionalHistoryYears = Y MORE years beyond X as condensed Additional Experience
  *   Total visible history = X + Y
+ *   hideAdditionalDates = true drops the years from the Additional Experience rows
  */
 
 const RESUME_CONFIG = {
@@ -35,6 +36,8 @@ const RESUME_CONFIG = {
     profiles: {
         "all": {
             // Shows everything - all jobs, all skills, no date limits, no condensing
+            // Shows every job, school and date. Job text is the same as on every other profile
+            showAllDates: true,
             summaryKey: "default",
             labelKey: "default",
             workHistoryYears: 99,
@@ -45,9 +48,9 @@ const RESUME_CONFIG = {
             tags: ["qa-lead"],
             summaryKey: "qa-lead",
             labelKey: "qa-lead",
-            // 10 years full detail + 10 more years condensed = 20 total
-            workHistoryYears: 10,
-            additionalHistoryYears: 10,
+            // 9 years full detail + 6 more years condensed = 15 total
+            workHistoryYears: 9,
+            additionalHistoryYears: 6,
             // "list" = ATS-friendly comma-separated, "tags" = pill boxes (default)
             skillsFormat: "list"
         },
@@ -55,9 +58,9 @@ const RESUME_CONFIG = {
             tags: ["qa-ai"],
             summaryKey: "qa-ai",
             labelKey: "qa-ai",
-            // 10 years full detail + 10 more years condensed = 20 total
-            workHistoryYears: 10,
-            additionalHistoryYears: 10,
+            // 9 years full detail + 6 more years condensed = 15 total
+            workHistoryYears: 9,
+            additionalHistoryYears: 6,
             skillsFormat: "list"
         },
         "business-analyst": {
@@ -76,6 +79,8 @@ const RESUME_CONFIG = {
             // + 15 more condensed (2005 and earlier: Diva Productions, teaching jobs)
             workHistoryYears: 15,
             additionalHistoryYears: 15,
+            // The teaching jobs matter here but date from 1997-2005, so list them without years
+            hideAdditionalDates: true,
             skillsFormat: "list"
         },
         "cs": {
@@ -83,9 +88,9 @@ const RESUME_CONFIG = {
             summaryKey: "cs",
             labelKey: "cs",
             // 16 years full detail (covers Karaoke, DJ, Kick Butt, Blizzard, Linden Lab)
-            // + 10 more condensed (LOC, GoDance, Computer Discovery, Weddings)
+            // + 4 more condensed (Linden Lab), which leaves out the 2002-2006 jobs
             workHistoryYears: 16,
-            additionalHistoryYears: 10,
+            additionalHistoryYears: 4,
             skillsFormat: "list"
         },
         "accessibility": {
@@ -95,9 +100,9 @@ const RESUME_CONFIG = {
             summaryKey: "accessibility",
             labelKey: "accessibility",
             // 14 years full detail keeps CSD (2013-2015) in Professional Experience
-            // + 6 more condensed = 20 total
+            // + 1 more condensed = 15 total
             workHistoryYears: 14,
-            additionalHistoryYears: 6,
+            additionalHistoryYears: 1,
             skillsFormat: "list",
             // Skill categories listed here render first, in this order; the rest follow in file order.
             skillOrder: ["Accessibility & Inclusion", "Testing", "Test Management"]
@@ -109,9 +114,9 @@ const RESUME_CONFIG = {
             tags: ["qa-lead"],
             summaryKey: "uat-lead",
             labelKey: "uat-lead",
-            // 10 years full detail + 10 more years condensed = 20 total
-            workHistoryYears: 10,
-            additionalHistoryYears: 10,
+            // 9 years full detail + 6 more years condensed = 15 total
+            workHistoryYears: 9,
+            additionalHistoryYears: 6,
             skillsFormat: "list",
             skillOrder: ["Business Analysis", "Testing", "Test Management"]
         },
@@ -122,9 +127,9 @@ const RESUME_CONFIG = {
             summaryKey: "product-owner",
             labelKey: "product-owner",
             // 14 years full detail keeps CSD (2013-2015) in Professional Experience
-            // + 6 more condensed = 20 total
+            // + 1 more condensed = 15 total
             workHistoryYears: 14,
-            additionalHistoryYears: 6,
+            additionalHistoryYears: 1,
             skillsFormat: "list",
             skillOrder: ["Product Ownership", "Business Analysis", "Leadership & Collaboration"]
         }

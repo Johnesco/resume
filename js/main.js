@@ -31,7 +31,7 @@ const GENERATED_PREFIX = 'EscobedoJohn';
 
 /**
  * Build a self-describing download filename, e.g.
- * "John Escobedo - Senior QA & UAT Test Lead.pdf". Labels are pipe-separated and
+ * "John Escobedo - QA & UAT Test Lead.pdf". Labels are pipe-separated and
  * contain slashes (508/WCAG), both illegal in filenames, so keep the part before
  * the first pipe and drop anything Windows or macOS would reject.
  * @param {string} extension - File extension without the dot
@@ -101,7 +101,7 @@ function escapeHTML(str) {
  * Main render function - applies filters and renders all sections
  */
 function renderResume() {
-    const { filteredSkills, recentJobs, earlierJobs, skillsFormat } = applyFilters(resumeJSON);
+    const { filteredSkills, filteredEducation, recentJobs, earlierJobs, profile, skillsFormat } = applyFilters(resumeJSON);
 
     const label = getLabel(resumeJSON);
     document.title = `${resumeJSON.basics.name} - ${label}`;
@@ -118,10 +118,16 @@ function renderResume() {
     const telHref = phone ? phone.replace(/[^\d+]/g, '') : '';
     const city = resumeJSON.basics.location.city;
     const region = resumeJSON.basics.location.region;
+    // LinkedIn shows as a bare address (no https://www.) so it reads cleanly in print.
+    const linkedIn = resumeJSON.basics.profiles?.find(p => p.network.toLowerCase() === 'linkedin');
+    const linkedInText = linkedIn ? linkedIn.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
+    const linkedInHTML = linkedIn
+        ? `<br><a href="${escapeHTML(linkedIn.url)}" aria-label="LinkedIn profile">${escapeHTML(linkedInText)}</a>`
+        : '';
     const contactHTML = `
         <a href="mailto:${escapeHTML(email)}" aria-label="Email John Escobedo at ${escapeHTML(email)}">${escapeHTML(email)}</a><br>
         <a href="tel:${escapeHTML(telHref)}" aria-label="Call ${escapeHTML(phone)}">${escapeHTML(phone)}</a><br>
-        <span aria-label="Location: ${escapeHTML(city)}, ${escapeHTML(region)}">${escapeHTML(city)}, ${escapeHTML(region)}</span>
+        <span aria-label="Location: ${escapeHTML(city)}, ${escapeHTML(region)}">${escapeHTML(city)}, ${escapeHTML(region)}</span>${linkedInHTML}
     `;
     const contactEl = document.querySelector('.contact-info');
     // <address> can only contain a <p> per our template; replace its inner content
@@ -137,13 +143,13 @@ function renderResume() {
     skillsEl.setAttribute('aria-busy', 'false');
 
     const jobsEl = document.getElementById('jobs');
-    jobsEl.innerHTML = renderWorkExperience(recentJobs);
+    jobsEl.innerHTML = renderWorkExperience(recentJobs, profile?.showAllDates);
     jobsEl.setAttribute('aria-busy', 'false');
 
     const earlierSection = document.getElementById('earlier-experience-section');
     if (earlierSection) {
         if (earlierJobs.length > 0) {
-            earlierSection.innerHTML = renderEarlierExperience(earlierJobs);
+            earlierSection.innerHTML = renderEarlierExperience(earlierJobs, profile?.hideAdditionalDates);
             earlierSection.hidden = false;
         } else {
             earlierSection.innerHTML = '';
@@ -151,7 +157,7 @@ function renderResume() {
         }
     }
 
-    document.getElementById('schools').innerHTML = renderEducation(resumeJSON.education);
+    document.getElementById('schools').innerHTML = renderEducation(filteredEducation, profile?.showAllDates);
 
     updatePlainTextLink();
     updateDownloadActions();
@@ -212,13 +218,14 @@ function renderSkillsList(skills) {
 /**
  * Render earlier experience section (condensed one-liners, expandable on click)
  * @param {Array} jobs - Array of earlier job entries
+ * @param {boolean} hideDates - Leave the years off every row
  * @returns {string} HTML string with section header and job list
  */
-function renderEarlierExperience(jobs) {
+function renderEarlierExperience(jobs, hideDates = false) {
     if (!jobs || jobs.length === 0) return '';
 
     const jobLines = jobs.map((job, index) => {
-        const startYear = job.startDate ? job.startDate.split('-')[0] : '';
+        const startYear = job.startDate && !hideDates ? job.startDate.split('-')[0] : '';
         const endYear = job.endDate ? job.endDate.split('-')[0] : 'Present';
         const dateRange = startYear ? `(${escapeHTML(startYear)}–${escapeHTML(endYear)})` : '';
         const dateSR = startYear ? `${startYear} to ${endYear}` : '';
@@ -235,7 +242,9 @@ function renderEarlierExperience(jobs) {
             highlightsHTML = `<ul>${items}</ul>`;
         }
 
-        const accessibleName = `${job.position}, ${job.name}${dateSR ? ', ' + dateSR : ''}`;
+        // Staffing contracts name the client too, so two stints at one agency read as different jobs
+        const employer = job.client ? `${job.name} for ${job.client}` : job.name;
+        const accessibleName = `${job.position}, ${employer}${dateSR ? ', ' + dateSR : ''}`;
 
         return `
             <li class="earlier-job">
@@ -247,7 +256,7 @@ function renderEarlierExperience(jobs) {
                         aria-label="${escapeHTML(accessibleName)}. Show details.">
                     <span class="earlier-job-header" aria-hidden="true">
                         <span class="earlier-position"><span class="earlier-expand-icon">+</span>${escapeHTML(job.position)}</span>
-                        <span class="earlier-company">${escapeHTML(job.name)}</span>
+                        <span class="earlier-company">${escapeHTML(employer)}</span>
                         <span class="earlier-dates">${dateRange}</span>
                     </span>
                 </button>
@@ -299,9 +308,10 @@ document.addEventListener('click', function(e) {
 /**
  * Render work experience section
  * @param {Array} work - Filtered work array
+ * @param {boolean} showAllDates - Ignore hideStartDate on jobs
  * @returns {string} HTML string
  */
-function renderWorkExperience(work) {
+function renderWorkExperience(work, showAllDates = false) {
     if (!work || work.length === 0) return '';
 
     return work.map((job, i) => {
@@ -355,8 +365,8 @@ function renderWorkExperience(work) {
                             <span class="job-location">${escapeHTML(job.location)}</span>
                         </p>
                         <p class="job-date">
-                            <time datetime="${escapeHTML(startISO)}">${escapeHTML(startDate)}</time>
-                            <span> to </span>
+                            ${job.hideStartDate && !showAllDates ? '' : `<time datetime="${escapeHTML(startISO)}">${escapeHTML(startDate)}</time>
+                            <span> to </span>`}
                             ${endISO
                                 ? `<time datetime="${escapeHTML(endISO)}">${escapeHTML(endDate)}</time>`
                                 : `<span>${escapeHTML(endDate)}</span>`}
@@ -377,15 +387,16 @@ function renderWorkExperience(work) {
 /**
  * Render education section
  * @param {Array} education - Education array from resumeJSON
+ * @param {boolean} showDates - Print school dates (only the "all" profile does)
  * @returns {string} HTML string
  */
-function renderEducation(education) {
+function renderEducation(education, showDates = false) {
     if (!education || education.length === 0) return '';
 
     return education.map(school => {
         const startDate = school.startDate || '';
         const endDate = school.endDate || '';
-        const hasDates = !!(startDate || endDate);
+        const hasDates = showDates && !!(startDate || endDate);
         const dateSR = hasDates ? `${startDate || 'unknown'} to ${endDate || 'unknown'}` : '';
         const dateRange = hasDates
             ? `<span class="school-dates" aria-label="Attended ${escapeHTML(dateSR)}">${escapeHTML(startDate)} – ${escapeHTML(endDate)}</span>`

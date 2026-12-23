@@ -22,6 +22,16 @@ Each profile uses the **additive history model**:
 - `additionalHistoryYears` - Y MORE years beyond X as condensed Additional Experience
 - Total visible history = X + Y
 - Set `additionalHistoryYears` to `null` to disable condensing (all jobs shown full)
+- `hideAdditionalDates: true` drops the years from the condensed rows (used by `instructor`)
+
+### Not Looking Overqualified
+The job-hunting profiles deliberately avoid signs of age and over-seniority. Keep it that way when editing, but never delete content to do it: `all` shows every job, school and date, and bullets or summaries taken off the resume move to the job's `retired` block
+- School dates print only on `all` (`showAllDates`). `education` entries with `tags` show only on matching profiles; untagged ones show everywhere
+- Summaries give no number of years ("Experienced", not "18+ years"), and headlines and summaries leave out "Senior" (real job titles keep it)
+- QA-type profiles show about 15 years in total
+- A job reads the same on every profile, `all` included: same title, summary and bullets. Profiles choose which jobs appear, never which bullets. Text taken off the resume moves to the job's `retired` block (`retired.highlights`, `retired.summary`), which no page renders and exists only so nothing is lost
+- `hideStartDate: true` on a job prints its date as just "Present", except on `all`
+- `client` on a staffing-agency job adds the client to its condensed row ("Luna Data Solutions for RetailMeNot"), so two contracts through one agency read as different jobs
 
 ### Shared Utilities
 Common functions live in `js/resume-utils.js`:
@@ -32,6 +42,7 @@ Common functions live in `js/resume-utils.js`:
 - `getProfileTags()` - Get the tags array for a profile from config
 - `filterWorkByProfile()` - Filter jobs by tag overlap with profile's tags array
 - `filterWorkByYears()` - Filter jobs by date range
+- `filterEducationByProfile()` - Filter schools by tag overlap; untagged schools always show
 - `filterSkillsByProfile()` - Filter skill categories by tag overlap with profile's tags array
 - `partitionJobs()` - Split jobs into recent (full detail) and earlier (condensed)
 - `oxfordComma()` - Format arrays as sentences
@@ -62,7 +73,7 @@ Jobs in the "Additional Experience" section are displayed as condensed one-liner
 `index.html` shows a **Download PDF / Print** bar under the header, wired by `updateDownloadActions()` in `js/main.js`. Recruiters should never need to find Ctrl+P.
 - The download link points at the pre-generated `files/autoresumes/EscobedoJohn_<profile>.pdf` for the profile currently on screen. That file is made by `npm run resumes` from this same page under the same `@media print` CSS, so it is the print view
 - **PDF only, no Word.** `html-to-docx` laid the resume out too badly to send anyone, so DOCX generation was removed entirely rather than left to rot. `files/` still holds manual `.docx` exports. Restoring it means bringing back both the generator's DOCX branch and the DOM flattening it needed (see git history for `generate-resumes.js`)
-- The `download` attribute renames the file for the recruiter, e.g. `John Escobedo - Senior QA & UAT Test Lead.pdf`, using the label text before the first `|`
+- The `download` attribute renames the file for the recruiter, e.g. `John Escobedo - QA & UAT Test Lead.pdf`, using the label text before the first `|`
 - A view built with `?years=`, `?additional=` or `?format=`, or an unknown `?profile=`, has no matching generated file. Those cases hide the download link and promote the Print button to "Print / Save as PDF"
 - The bar is hidden by `@media print`, so it never reaches the generated PDF
 - **The buttons are only as current as the last `npm run resumes`.** Re-run it after editing `resumeJSON.js` or `resume-config.js`, or the buttons hand out a stale resume

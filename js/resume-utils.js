@@ -168,6 +168,21 @@ function filterWorkByProfile(work, profileName) {
 }
 
 /**
+ * Filter schools by profile. Untagged schools always show; tagged ones show only
+ * when a tag overlaps the profile's tags array. "all" shows everything.
+ * @param {Array} education - Education array from resumeJSON
+ * @param {string|null} profileName - Profile name to filter by
+ * @returns {Array} Filtered schools
+ */
+function filterEducationByProfile(education, profileName) {
+    if (!profileName || profileName.toLowerCase() === 'all') return education;
+    const profileTags = getProfileTags(profileName);
+    if (profileTags.length === 0) return education;
+    return education.filter(school =>
+        !school.tags || school.tags.some(tag => profileTags.includes(tag)));
+}
+
+/**
  * Filter work entries by years (only show jobs within N years)
  * @param {Array} work - Array of work entries from resumeJSON
  * @param {number} years - Number of years to include (default from RESUME_CONFIG)
@@ -264,7 +279,7 @@ function formatDate(inputDate, format = 'long') {
  *   Total visible history = X + Y
  *
  * @param {Object} resumeData - The resumeJSON object
- * @returns {Object} Object with filteredWork, filteredSkills, recentJobs, earlierJobs, profile, profileName, and params
+ * @returns {Object} Object with filteredWork, filteredSkills, filteredEducation, recentJobs, earlierJobs, profile, profileName, and params
  */
 function applyFilters(resumeData) {
     const params = getQueryParams();
@@ -295,12 +310,15 @@ function applyFilters(resumeData) {
     // Filter skills by profile - skills appear if their tags include the profile name
     filteredSkills = filterSkillsByProfile(filteredSkills, profileName);
 
+    const filteredEducation = filterEducationByProfile(resumeData.education, profileName);
+
     // Skills format: URL param overrides profile setting
     const skillsFormat = params.format || profile?.skillsFormat || 'tags';
 
     return {
         filteredWork,
         filteredSkills,
+        filteredEducation,
         recentJobs,
         earlierJobs,
         profile,

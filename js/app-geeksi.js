@@ -63,7 +63,7 @@ workString +=
     </div>
     <div class='col-md-6 text-md-end'>
     <p><span class='job-position'>${job.position}</span><br>
-    <span class='job-date'>${job.startDate} to ${job.endDate}</span></p>
+    <span class='job-date'>${job.hideStartDate ? '' : job.startDate + ' to '}${job.endDate || 'Present'}</span></p>
     </div>
 </div>
 <div class = 'row'>
@@ -89,7 +89,7 @@ function eduList(education){
     educationString +=
       `<div class='col-md-6 institution'>
       <dl>
-      <dt class='school-title'> ${school.institution}: ${school.startDate} - ${school.endDate} </dt>
+      <dt class='school-title'> ${school.institution}</dt>
       <dd>${school.area}</dd>
       </dl></div>`;
 });
